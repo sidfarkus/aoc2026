@@ -18,4 +18,4 @@
 (defn part-2
   "Day 02 Part 2"
   [input]
-  (run-distance (sort-by #((colormap "rvbgyo") %) (cons \r (cs/trim input)))))
+  (run-distance (sort-by (colormap "rvbgyo") (cons \r (cs/trim input)))))
