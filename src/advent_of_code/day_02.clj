@@ -4,11 +4,9 @@
 (defn colormap [mapstr] (zipmap mapstr (range)))
 
 (defn run-distance [program]
-  (let [pairs (partition 2 1 (map (colormap "roygbv") program))]
-      (->> pairs
-           (map #(- (last %) (first %)))
-           (map #(if (< % 1) (+ % 6) %))
-           (reduce +))))
+  (->> (partition 2 1 (map (colormap "roygbv") program))
+       (map #(let [[first last] % diff (- last first)] (if (< diff 1) (+ diff 6) diff)))
+       (reduce +)))
 
 (defn part-1
   "Day 02 Part 1"
